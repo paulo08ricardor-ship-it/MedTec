@@ -1,16 +1,9 @@
-/* =========================================================
-   MeDT&C - Clínica Médica e Diagnósticos
-   Folha de Estilo Principal (Modo Claro e Modo Escuro)
-   ========================================================= */
-
-/* Reset de CSS e Box Model */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Variáveis CSS - Tema Claro (Padrão) */
 :root {
     --cor-topo: #112d42;
     --cor-sidebar: #112d42;
@@ -34,12 +27,11 @@
     --sombra-card: 0 2px 8px rgba(15, 37, 55, 0.05);
 }
 
-/* Variáveis CSS - Tema Escuro */
 body.modo-escuro {
     --cor-topo: #0f2638;
     --cor-sidebar: #0f2638;
     --cor-sidebar-contato: #091926;
-    --cor-fundo: #0a141f;
+    --cor-fundo: #0b1622;
     --cor-card: #122130;
     --cor-card-interno: #152738;
     --cor-texto: #f0f6fc;
@@ -65,7 +57,6 @@ body {
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
     line-height: 1.5;
-    transition: background-color 0.25s, color 0.25s;
 }
 
 a {
@@ -77,9 +68,6 @@ ul {
     list-style: none;
 }
 
-/* =========================================================
-   Barra Lateral (Sidebar)
-   ========================================================= */
 #barraLateral {
     position: fixed;
     top: 0;
@@ -184,9 +172,6 @@ body.menu-aberto #barraLateral {
     font-size: 1rem;
 }
 
-/* =========================================================
-   Estrutura da Página e Cabeçalho (Header)
-   ========================================================= */
 .estrutura-pagina {
     min-height: 100vh;
     display: flex;
@@ -331,9 +316,6 @@ body.menu-aberto .logo-topo {
     border-radius: 20px;
 }
 
-/* =========================================================
-   Grid Principal da Página Inicial
-   ========================================================= */
 .conteudo-principal {
     flex: 1;
     width: 100%;
@@ -364,9 +346,6 @@ body.menu-aberto .logo-topo {
     font-size: 1.45rem;
 }
 
-/* =========================================================
-   Lista de Exames Disponíveis
-   ========================================================= */
 .lista-exames {
     display: flex;
     flex-direction: column;
@@ -486,9 +465,7 @@ body.menu-aberto .logo-topo {
     display: none;
 }
 
-/* =========================================================
-   Seções Institucionais: Sobre Nós, Serviços e Equipe
-   ========================================================= */
+
 .bloco-secao {
     background-color: var(--cor-card);
     border: 1px solid var(--cor-borda);
@@ -582,9 +559,7 @@ body.menu-aberto .logo-topo {
     line-height: 1.5;
 }
 
-/* =========================================================
-   Coluna Direita: Sua Agenda e Próximos Exames
-   ========================================================= */
+
 .coluna-agenda {
     position: sticky;
     top: 88px;
@@ -675,7 +650,11 @@ body.menu-aberto .logo-topo {
     background-color: var(--cor-card-interno);
 }
 
-.dia-hoje,
+.dia-hoje {
+    border: 2px solid var(--cor-dia-ativo);
+    font-weight: 700;
+}
+
 .dia-selecionado {
     background-color: var(--cor-dia-ativo) !important;
     color: #ffffff !important;
@@ -741,9 +720,7 @@ body.menu-aberto .logo-topo {
     font-size: 0.8rem;
 }
 
-/* =========================================================
-   Páginas Internas: Formulários, Login e Tabela CRUD
-   ========================================================= */
+
 .banner-pagina {
     background: linear-gradient(135deg, #112d42 0%, #1d4b6e 100%);
     color: #ffffff;
@@ -874,7 +851,6 @@ body.menu-aberto .logo-topo {
     display: none;
 }
 
-/* Barra de filtro e Tabela de Agendamentos */
 .barra-acoes-lista {
     display: flex;
     align-items: center;
@@ -974,9 +950,6 @@ table.tabela-dados {
     cursor: pointer;
 }
 
-/* =========================================================
-   Modal "Saiba mais"
-   ========================================================= */
 .modal-fundo {
     position: fixed;
     top: 0;
@@ -1032,9 +1005,6 @@ table.tabela-dados {
     color: var(--cor-subtexto);
 }
 
-/* =========================================================
-   Rodapé
-   ========================================================= */
 .rodape {
     border-top: 1px solid var(--cor-borda);
     padding: 20px 24px;
@@ -1044,9 +1014,6 @@ table.tabela-dados {
     margin-top: 24px;
 }
 
-/* =========================================================
-   Responsividade (Media Queries)
-   ========================================================= */
 @media (max-width: 1120px) {
     .grid-inicial {
         grid-template-columns: 1fr;

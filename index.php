@@ -7,7 +7,6 @@ if (isset($_GET["busca"])) {
     $buscaInicial = trim($_GET["busca"]);
 }
 
-// Lista padrao de exames caso o banco ainda nao tenha sido importado no XAMPP
 $listaExames = [
     [
         "id" => 1,
@@ -92,7 +91,6 @@ $listaExames = [
     ]
 ];
 
-// Se o banco estiver conectado, carrega os exames cadastrados no MySQL
 if ($conexao) {
     $sqlExames = "SELECT id, nome, categoria, especialista, icone, preparo, descricao FROM exames ORDER BY id ASC";
     $resExames = mysqli_query($conexao, $sqlExames);
@@ -105,7 +103,6 @@ if ($conexao) {
     }
 }
 
-// Se o paciente estiver logado e o banco conectado, consulta seus proximos exames
 $proximosExames = [];
 if (isset($_SESSION["usuario_id"]) && $conexao) {
     $idUsuario = $_SESSION["usuario_id"];
@@ -140,7 +137,6 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
 </head>
 <body>
 
-    <!-- Barra Lateral Retrátil -->
     <aside id="barraLateral">
         <div>
             <div class="sidebar-topo">
@@ -195,10 +191,8 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
         </div>
     </aside>
 
-    <!-- Estrutura Principal -->
     <div class="estrutura-pagina">
 
-        <!-- Cabeçalho Superior -->
         <header class="topo">
             <div class="topo-esquerda">
                 <button type="button" id="btnMenu" class="btn-menu" title="Abrir ou fechar menu">
@@ -242,11 +236,10 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
             </div>
         </header>
 
-        <!-- Conteúdo Principal -->
+
         <main class="conteudo-principal">
             <div class="grid-inicial">
 
-                <!-- Coluna Esquerda: Exames e Seções Institucionais -->
                 <div class="coluna-conteudo">
 
                     <section id="exames">
@@ -301,7 +294,6 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
                         </div>
                     </section>
 
-                    <!-- Seção Sobre Nós -->
                     <section id="sobre" class="bloco-secao">
                         <h2 class="titulo-secao">
                             <i class="ph ph-buildings icone-titulo"></i> Sobre Nós
@@ -330,7 +322,6 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
                         </div>
                     </section>
 
-                    <!-- Seção Nossos Serviços -->
                     <section id="servicos" class="bloco-secao">
                         <h2 class="titulo-secao">
                             <i class="ph ph-first-aid-kit icone-titulo"></i> Nossos Serviços
@@ -363,7 +354,6 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
                         </div>
                     </section>
 
-                    <!-- Seção Nossa Equipe -->
                     <section id="equipe" class="bloco-secao">
                         <h2 class="titulo-secao">
                             <i class="ph ph-users-three icone-titulo"></i> Nossa Equipe
@@ -398,7 +388,6 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
 
                 </div>
 
-                <!-- Coluna Direita: Sua Agenda e Próximos Exames -->
                 <aside class="coluna-agenda">
 
                     <div class="card-agenda">
@@ -468,14 +457,12 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
             </div>
         </main>
 
-        <!-- Rodapé -->
         <footer class="rodape">
             MeDT&amp;C Clínica Médica e Diagnósticos &copy; 2026 — Projeto de Tecnologias Computacionais (HTML5, CSS3, JS, PHP e MySQL).
         </footer>
 
     </div>
 
-    <!-- Modal de Detalhes do Exame ("Saiba mais") -->
     <div id="modalExame" class="modal-fundo">
         <div class="modal-caixa">
             <button type="button" class="btn-fechar-modal" onclick="fecharModalExame()" title="Fechar">

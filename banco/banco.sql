@@ -1,5 +1,3 @@
--- Banco de dados da Clínica MeDT&C
--- Trabalho Final - Tecnologias Computacionais
 
 CREATE DATABASE IF NOT EXISTS medtec
 DEFAULT CHARACTER SET utf8mb4
@@ -7,7 +5,6 @@ COLLATE utf8mb4_general_ci;
 
 USE medtec;
 
--- Tabela de pacientes / usuários do sistema
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -17,7 +14,6 @@ CREATE TABLE IF NOT EXISTS usuarios (
     data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabela de exames e especialistas disponíveis
 CREATE TABLE IF NOT EXISTS exames (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -28,7 +24,6 @@ CREATE TABLE IF NOT EXISTS exames (
     descricao TEXT NOT NULL
 );
 
--- Tabela de agendamentos (relaciona usuários e exames)
 CREATE TABLE IF NOT EXISTS agendamentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     usuario_id INT NOT NULL,
@@ -43,7 +38,6 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     FOREIGN KEY (exame_id) REFERENCES exames(id) ON DELETE CASCADE
 );
 
--- Carga inicial dos exames exibidos na tela inicial
 INSERT INTO exames (nome, categoria, especialista, icone, preparo, descricao) VALUES
 ('Ecocardiograma', 'Cardiologia', 'Dr. Marcos Domingos', 'ph-heartbeat', 'Não exige jejum. Levar exames cardiológicos anteriores.', 'Exame de ultrassom do coração que avalia o funcionamento das válvulas e do músculo cardíaco com alta precisão.'),
 ('Exame de Sangue', 'Hematologia e Análises', 'Dra. Maria Helena', 'ph-drop', 'Jejum de 8 a 12 horas conforme solicitação médica.', 'Hemograma completo, perfil lipídico, glicemia e demais análises laboratoriais com resultado digital rápido.'),

@@ -5,11 +5,12 @@ $servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "medtec";
+$porta = "3307";
 
-// Cria a conexao procedural com o MySQL
-$conexao = mysqli_connect($servername, $username, $password, $dbname);
 
-// Ajusta o charset caso a conexao esteja ativa
+$conexao = @mysqli_connect($servername, $username, $password, $dbname, $porta);
+
+
 if ($conexao) {
     mysqli_set_charset($conexao, "utf8mb4");
 }

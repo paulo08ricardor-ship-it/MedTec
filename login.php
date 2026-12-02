@@ -2,7 +2,6 @@
 session_start();
 include "includes/conexao.php";
 
-// Se ja estiver logado, redireciona para a pagina inicial
 if (isset($_SESSION["usuario_id"])) {
     header("Location: index.php");
     exit;
@@ -53,7 +52,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
-        // Processamento de Cadastro de Novo Paciente
         if ($acao == "cadastro") {
             $nome = trim($_POST["nome"]);
             $email = trim($_POST["email"]);
@@ -222,7 +220,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </form>
                     </section>
 
-                    <!-- Formulário de Novo Cadastro -->
                     <section class="card-formulario">
                         <h2><i class="ph ph-user-plus icone-titulo"></i> Criar nova conta</h2>
                         <p class="subtitulo-form">Cadastre seus dados rapidamente para marcar exames online.</p>

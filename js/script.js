@@ -97,7 +97,6 @@ function renderizarCalendario() {
         containerDias.appendChild(espaco);
     }
 
-    // Criação dos dias do mês usando createElement e appendChild
     for (let dia = 1; dia <= ultimoDiaMes; dia++) {
         const itemDia = document.createElement("div");
         itemDia.className = "dia-item";
@@ -109,6 +108,7 @@ function renderizarCalendario() {
             ano === hoje.getFullYear()
         ) {
             itemDia.classList.add("dia-hoje");
+            itemDia.classList.add("dia-selecionado");
         }
 
         itemDia.addEventListener("click", function () {
@@ -123,7 +123,6 @@ function renderizarCalendario() {
     }
 }
 
-// 5. Modal "Saiba mais" dos exames
 function abrirModalExame(botao) {
     const modal = document.getElementById("modalExame");
     if (!modal) {
@@ -153,7 +152,6 @@ function fecharModalExame() {
     }
 }
 
-// 6. Exibir mensagem de erro de validação no formulário
 function mostrarErroValidacao(idElemento, mensagem) {
     const caixaErro = document.getElementById(idElemento);
     if (caixaErro) {
@@ -162,12 +160,10 @@ function mostrarErroValidacao(idElemento, mensagem) {
     }
 }
 
-// 7. Confirmação antes de excluir registro
 function confirmarExclusao(nomeExame) {
     return confirm("Deseja realmente cancelar e excluir o agendamento de " + nomeExame + "?");
 }
 
-// Inicialização dos eventos quando o DOM estiver carregado
 document.addEventListener("DOMContentLoaded", function () {
     carregarTemaSalvo();
     renderizarCalendario();
@@ -238,7 +234,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Validação do formulário de Login
     const formLogin = document.getElementById("formLogin");
     if (formLogin) {
         formLogin.addEventListener("submit", function (evento) {
@@ -259,7 +254,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Validação do formulário de Cadastro de Paciente
     const formCadastroUsuario = document.getElementById("formCadastroUsuario");
     if (formCadastroUsuario) {
         formCadastroUsuario.addEventListener("submit", function (evento) {
