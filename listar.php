@@ -11,10 +11,11 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
 
     if ($filtro !== "") {
         $sql = "SELECT a.id, a.data_exame, a.horario, a.convenio, a.observacoes, a.status,
-                       e.nome AS nome_exame, e.especialista
+                       e.nome AS nome_exame, m.nome AS especialista
                 FROM agendamentos a
                 INNER JOIN exames e ON a.exame_id = e.id
-                WHERE a.usuario_id = ? AND (e.nome LIKE ? OR e.especialista LIKE ?)
+                INNER JOIN medicos m ON e.medico_id = m.id
+                WHERE a.usuario_id = ? AND (e.nome LIKE ? OR m.nome LIKE ?)
                 ORDER BY a.data_exame ASC, a.horario ASC";
 
         $stmt = mysqli_prepare($conexao, $sql);
@@ -22,9 +23,10 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
         mysqli_stmt_bind_param($stmt, "iss", $usuarioId, $termoLike, $termoLike);
     } else {
         $sql = "SELECT a.id, a.data_exame, a.horario, a.convenio, a.observacoes, a.status,
-                       e.nome AS nome_exame, e.especialista
+                       e.nome AS nome_exame, m.nome AS especialista
                 FROM agendamentos a
                 INNER JOIN exames e ON a.exame_id = e.id
+                INNER JOIN medicos m ON e.medico_id = m.id
                 WHERE a.usuario_id = ?
                 ORDER BY a.data_exame ASC, a.horario ASC";
 

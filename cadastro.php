@@ -5,22 +5,10 @@ include "includes/conexao.php";
 $exameSelecionado = isset($_GET["exame_id"]) ? (int) $_GET["exame_id"] : 0;
 $mensagemErro = "";
 
-$listaExames = [
-    ["id" => 1, "nome" => "Ecocardiograma", "especialista" => "Dr. Marcos Domingos"],
-    ["id" => 2, "nome" => "Exame de Sangue", "especialista" => "Dra. Maria Helena"],
-    ["id" => 3, "nome" => "Ultrassonografia", "especialista" => "Dr. Júlio Soares"],
-    ["id" => 4, "nome" => "Raio-X", "especialista" => "Dr. Roberto Xavier"],
-    ["id" => 5, "nome" => "Ressonância Magnética", "especialista" => "Dra. Renata Magalhães"],
-    ["id" => 6, "nome" => "Tomografia", "especialista" => "Dr. Paulo Britto"],
-    ["id" => 7, "nome" => "Eletrocardiograma", "especialista" => "Dra. Elisa Cardoso"],
-    ["id" => 8, "nome" => "Check-up Pediátrico", "especialista" => "Dr. Fernando Porto"],
-    ["id" => 9, "nome" => "Avaliação Clínica Geral", "especialista" => "Dra. Fabiana Moura"]
-];
-
+$listaExames = [];
 if ($conexao) {
-    $res = mysqli_query($conexao, "SELECT id, nome, especialista FROM exames ORDER BY id ASC");
-    if ($res && mysqli_num_rows($res) > 0) {
-        $listaExames = [];
+    $res = mysqli_query($conexao, "SELECT e.id, e.nome, m.nome AS especialista FROM exames e INNER JOIN medicos m ON e.medico_id = m.id ORDER BY e.id ASC");
+    if ($res) {
         while ($row = mysqli_fetch_assoc($res)) {
             $listaExames[] = $row;
         }

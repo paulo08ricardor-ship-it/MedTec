@@ -17,7 +17,7 @@ $mensagemErro = "";
 
 // Carrega os exames disponíveis para o select
 $listaExames = [];
-$resExames = mysqli_query($conexao, "SELECT id, nome, especialista FROM exames ORDER BY id ASC");
+$resExames = mysqli_query($conexao, "SELECT e.id, e.nome, m.nome AS especialista FROM exames e INNER JOIN medicos m ON e.medico_id = m.id ORDER BY e.id ASC");
 if ($resExames) {
     while ($row = mysqli_fetch_assoc($resExames)) {
         $listaExames[] = $row;

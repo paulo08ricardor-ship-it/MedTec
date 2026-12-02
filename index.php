@@ -7,98 +7,26 @@ if (isset($_GET["busca"])) {
     $buscaInicial = trim($_GET["busca"]);
 }
 
-$listaExames = [
-    [
-        "id" => 1,
-        "nome" => "Ecocardiograma",
-        "categoria" => "Cardiologia",
-        "especialista" => "Dr. Marcos Domingos",
-        "icone" => "ph-heartbeat",
-        "preparo" => "Não exige jejum. Levar exames cardiológicos anteriores.",
-        "descricao" => "Exame de ultrassom do coração que avalia o funcionamento das válvulas e do músculo cardíaco com alta precisão."
-    ],
-    [
-        "id" => 2,
-        "nome" => "Exame de Sangue",
-        "categoria" => "Hematologia e Análises",
-        "especialista" => "Dra. Maria Helena",
-        "icone" => "ph-drop",
-        "preparo" => "Jejum de 8 a 12 horas conforme solicitação médica.",
-        "descricao" => "Hemograma completo, perfil lipídico, glicemia e demais análises laboratoriais com resultado digital rápido."
-    ],
-    [
-        "id" => 3,
-        "nome" => "Ultrassonografia",
-        "categoria" => "Diagnóstico por Imagem",
-        "especialista" => "Dr. Júlio Soares",
-        "icone" => "ph-waves",
-        "preparo" => "Jejum de 6 horas e bexiga cheia para exames abdominais.",
-        "descricao" => "Exame de imagem seguro e indolor em tempo real para avaliação de órgãos internos e tecidos moles."
-    ],
-    [
-        "id" => 4,
-        "nome" => "Raio-X",
-        "categoria" => "Radiologia",
-        "especialista" => "Dr. Roberto Xavier",
-        "icone" => "ph-bone",
-        "preparo" => "Retirar objetos metálicos da região examinada.",
-        "descricao" => "Radiografia digital de baixa radiação para avaliação óssea, torácica e articular com laudo ágil."
-    ],
-    [
-        "id" => 5,
-        "nome" => "Ressonância Magnética",
-        "categoria" => "Neuroimagem",
-        "especialista" => "Dra. Renata Magalhães",
-        "icone" => "ph-brain",
-        "preparo" => "Não portar metais ou dispositivos eletrônicos durante o exame.",
-        "descricao" => "Diagnóstico de altíssima definição por campo magnético para análise detalhada do sistema nervoso, coluna e articulações."
-    ],
-    [
-        "id" => 6,
-        "nome" => "Tomografia",
-        "categoria" => "Radiologia Avançada",
-        "especialista" => "Dr. Paulo Britto",
-        "icone" => "ph-scan",
-        "preparo" => "Jejum de 4 horas caso haja indicação de contraste.",
-        "descricao" => "Tomografia computadorizada multislice para investigação rápida e detalhada de estruturas internas."
-    ],
-    [
-        "id" => 7,
-        "nome" => "Eletrocardiograma",
-        "categoria" => "Cardiologia",
-        "especialista" => "Dra. Elisa Cardoso",
-        "icone" => "ph-pulse",
-        "preparo" => "Evitar exercícios físicos intensos 30 minutos antes.",
-        "descricao" => "Registro rápido da atividade elétrica do coração em repouso para check-ups e avaliações pré-operatórias."
-    ],
-    [
-        "id" => 8,
-        "nome" => "Check-up Pediátrico",
-        "categoria" => "Pediatria",
-        "especialista" => "Dr. Fernando Porto",
-        "icone" => "ph-baby",
-        "preparo" => "Trazer caderneta de vacinação e exames prévios da criança.",
-        "descricao" => "Avaliação clínica completa do crescimento, desenvolvimento infantil e exames preventivos para crianças."
-    ],
-    [
-        "id" => 9,
-        "nome" => "Avaliação Clínica Geral",
-        "categoria" => "Clínica Médica",
-        "especialista" => "Dra. Fabiana Moura",
-        "icone" => "ph-stethoscope",
-        "preparo" => "Levar lista de medicamentos de uso contínuo, se houver.",
-        "descricao" => "Consulta médica abrangente para prevenção, orientação de saúde, solicitação de exames e acompanhamento geral."
-    ]
-];
+$listaExames = [];
+$listaMedicos = [];
 
 if ($conexao) {
-    $sqlExames = "SELECT id, nome, categoria, especialista, icone, preparo, descricao FROM exames ORDER BY id ASC";
+    $sqlExames = "SELECT e.id, e.nome, e.categoria, m.nome AS especialista, e.icone, e.preparo, e.descricao
+                  FROM exames e
+                  INNER JOIN medicos m ON e.medico_id = m.id
+                  ORDER BY e.id ASC";
     $resExames = mysqli_query($conexao, $sqlExames);
 
-    if ($resExames && mysqli_num_rows($resExames) > 0) {
-        $listaExames = [];
+    if ($resExames) {
         while ($linha = mysqli_fetch_assoc($resExames)) {
             $listaExames[] = $linha;
+        }
+    }
+
+    $resMedicos = mysqli_query($conexao, "SELECT id, nome, especialidade, crm, descricao FROM medicos ORDER BY nome ASC");
+    if ($resMedicos) {
+        while ($linha = mysqli_fetch_assoc($resMedicos)) {
+            $listaMedicos[] = $linha;
         }
     }
 }
@@ -359,31 +287,26 @@ if (isset($_SESSION["usuario_id"]) && $conexao) {
                             <i class="ph ph-users-three icone-titulo"></i> Nossa Equipe
                         </h2>
 
-                        <div class="grid-tres-colunas">
-                            <div class="card-interno">
-                                <div class="quadrado-icone">
-                                    <i class="ph ph-user-circle"></i>
-                                </div>
-                                <h3>Dr. Marcos Domingos</h3>
-                                <p>Cardiologista — CRM-RJ 52.84910. Especialista em ecocardiografia e prevenção cardiovascular.</p>
+                        <?php if (count($listaMedicos) > 0): ?>
+                            <div class="grid-tres-colunas">
+                                <?php foreach ($listaMedicos as $medico): ?>
+                                    <div class="card-interno">
+                                        <div class="quadrado-icone">
+                                            <i class="ph ph-user-circle"></i>
+                                        </div>
+                                        <h3><?php echo htmlspecialchars($medico["nome"]); ?></h3>
+                                        <p>
+                                            <?php echo htmlspecialchars($medico["especialidade"]); ?> — <?php echo htmlspecialchars($medico["crm"]); ?>.
+                                            <?php echo htmlspecialchars((string) $medico["descricao"]); ?>
+                                        </p>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
-
-                            <div class="card-interno">
-                                <div class="quadrado-icone">
-                                    <i class="ph ph-user-circle"></i>
-                                </div>
-                                <h3>Dra. Maria Helena</h3>
-                                <p>Patologista Clínica — CRM-RJ 52.71204. Coordenação de análises hematológicas e check-ups.</p>
+                        <?php else: ?>
+                            <div class="aviso-vazio" style="display: block;">
+                                <i class="ph ph-database"></i> Nenhum médico cadastrado. Verifique se o banco de dados foi importado (banco/banco.sql).
                             </div>
-
-                            <div class="card-interno">
-                                <div class="quadrado-icone">
-                                    <i class="ph ph-user-circle"></i>
-                                </div>
-                                <h3>Dr. Júlio Soares</h3>
-                                <p>Radiologista — CRM-RJ 52.90315. Responsável pelo setor de ultrassonografia e imagem.</p>
-                            </div>
-                        </div>
+                        <?php endif; ?>
                     </section>
 
                 </div>
