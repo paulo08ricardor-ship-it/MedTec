@@ -1,4 +1,3 @@
-
 CREATE DATABASE IF NOT EXISTS medtec
 DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_general_ci;
@@ -30,7 +29,7 @@ CREATE TABLE IF NOT EXISTS exames (
     icone VARCHAR(60) NOT NULL,
     preparo VARCHAR(255) NOT NULL,
     descricao TEXT NOT NULL,
-    FOREIGN KEY (medico_id) REFERENCES medicos(id)
+    CONSTRAINT fk_exames_medico FOREIGN KEY (medico_id) REFERENCES medicos(id)
 );
 
 CREATE TABLE IF NOT EXISTS agendamentos (
@@ -47,7 +46,7 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     FOREIGN KEY (exame_id) REFERENCES exames(id) ON DELETE CASCADE
 );
 
-INSERT INTO medicos (id, nome, especialidade, crm, descricao) VALUES
+INSERT IGNORE INTO medicos (id, nome, especialidade, crm, descricao) VALUES
 (1, 'Dr. Marcos Domingos', 'Cardiologista', 'CRM-RJ 52.84910', 'Especialista em ecocardiografia e prevenção cardiovascular.'),
 (2, 'Dra. Maria Helena', 'Patologista Clínica', 'CRM-RJ 52.71204', 'Coordenação de análises hematológicas e check-ups.'),
 (3, 'Dr. Júlio Soares', 'Radiologista', 'CRM-RJ 52.90315', 'Responsável pelo setor de ultrassonografia e imagem.'),
